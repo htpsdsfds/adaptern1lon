@@ -15,25 +15,27 @@
       padding: 60px 24px 24px;
       font-family: Arial, sans-serif;
       color: #fff;
-      background: linear-gradient(135deg, #0a0a0f, #1a1030, #0a1a2a, #0a0a0f);
-      background-size: 300% 300%;
-      animation: bgMove 14s ease infinite;
+      background: #000 url("photo.png.png") center / cover no-repeat fixed;
       overflow-x: hidden;
-      /* Коли будеш мати фото, заміни фон двома рядками нижче:
-      background: url("photo.jpg") center / cover no-repeat fixed;
-      animation: none; */
     }
 
-    @keyframes bgMove {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
+
+    h1, .links, .footer { position: relative; z-index: 1; }
 
     h1 {
-      font-size: 44px;
+      font-size: 40px;
       text-align: center;
-      margin-bottom: 50px;
+      margin-bottom: 44px;
+      letter-spacing: 1px;
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
       opacity: 0;
       animation: fadeDown 1s ease forwards;
     }
@@ -47,7 +49,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 16px;
       width: 100%;
     }
 
@@ -56,21 +58,22 @@
       overflow: hidden;
       display: block;
       width: 100%;
-      max-width: 520px;
-      padding: 34px 20px;
+      max-width: 300px;
+      padding: 16px 20px;
       text-align: center;
       text-decoration: none;
       color: #fff;
-      font-size: 26px;
-      font-weight: bold;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 20px;
-      backdrop-filter: blur(8px);
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 14px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.08);
       opacity: 0;
-      transform: translateY(40px);
+      transform: translateY(30px);
       animation: slideUp 0.7s ease forwards;
-      transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+      transition: transform 0.25s, background 0.25s, box-shadow 0.25s, border-color 0.25s;
     }
 
     .btn:nth-child(1) { animation-delay: 0.4s; }
@@ -86,21 +89,22 @@
       position: absolute;
       top: 0;
       left: -100%;
-      width: 60%;
+      width: 50%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
       transform: skewX(-20deg);
     }
 
     .btn:hover::before {
-      left: 140%;
+      left: 150%;
       transition: left 0.7s ease;
     }
 
     .btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-      transform: translateY(-6px) scale(1.04);
-      box-shadow: 0 12px 30px rgba(42, 171, 238, 0.4);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.8);
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.45), 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
     .btn:active { transform: scale(0.98); }
@@ -116,27 +120,30 @@
 
     .btn-small {
       display: inline-block;
-      padding: 10px 22px;
+      padding: 9px 22px;
       text-decoration: none;
       color: #fff;
-      font-size: 15px;
-      background: #2AABEE;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       border-radius: 999px;
-      transition: transform 0.2s, background 0.2s;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
     }
 
     .btn-small:hover {
-      background: #1e96d6;
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.5);
       transform: scale(1.08);
     }
 
     @media (max-width: 600px) {
-      h1 { font-size: 32px; }
-      .btn { font-size: 22px; padding: 28px 16px; }
+      h1 { font-size: 30px; }
     }
   </style>
 </head>
 <body>
+  <canvas id="snow"></canvas>
+
   <h1>Привіт! Ласкаво просимо</h1>
 
   <div class="links">
@@ -148,5 +155,12 @@
   <div class="footer">
     <a class="btn-small" href="https://t.me/ТВІЙ_ЮЗЕРНЕЙМ">@твій_юзернейм</a>
   </div>
-</body>
-</html>
+
+  <script>
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas
