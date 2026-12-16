@@ -12,62 +12,141 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 24px;
+      padding: 60px 24px 24px;
       font-family: Arial, sans-serif;
       color: #fff;
-      background-color: #111;
-      /* Коли будеш мати фото, розкоментуй наступний рядок і впиши назву файлу */
-      /* background: url("photo.jpg") center / cover no-repeat fixed; */
+      background: linear-gradient(135deg, #0a0a0f, #1a1030, #0a1a2a, #0a0a0f);
+      background-size: 300% 300%;
+      animation: bgMove 14s ease infinite;
+      overflow-x: hidden;
+      /* Коли будеш мати фото, заміни фон двома рядками нижче:
+      background: url("photo.jpg") center / cover no-repeat fixed;
+      animation: none; */
+    }
+
+    @keyframes bgMove {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     h1 {
-      font-size: 32px;
+      font-size: 44px;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 50px;
+      opacity: 0;
+      animation: fadeDown 1s ease forwards;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      width: 100%;
     }
 
     .btn {
+      position: relative;
+      overflow: hidden;
       display: block;
       width: 100%;
-      max-width: 360px;
-      padding: 16px;
+      max-width: 520px;
+      padding: 34px 20px;
       text-align: center;
       text-decoration: none;
       color: #fff;
-      background: rgba(255, 255, 255, 0.12);
+      font-size: 26px;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 14px;
-      font-size: 18px;
-      backdrop-filter: blur(6px);
-      transition: transform 0.15s, background 0.15s;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: slideUp 0.7s ease forwards;
+      transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+    }
+
+    .btn:nth-child(1) { animation-delay: 0.4s; }
+    .btn:nth-child(2) { animation-delay: 0.6s; }
+    .btn:nth-child(3) { animation-delay: 0.8s; }
+
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg);
+    }
+
+    .btn:hover::before {
+      left: 140%;
+      transition: left 0.7s ease;
     }
 
     .btn:hover {
-      background: rgba(255, 255, 255, 0.25);
-      transform: scale(1.03);
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 12px 30px rgba(42, 171, 238, 0.4);
     }
 
-    .btn-big {
-      margin-top: 24px;
-      padding: 28px;
-      font-size: 24px;
-      font-weight: bold;
+    .btn:active { transform: scale(0.98); }
+
+    .footer {
+      margin-top: auto;
+      padding-top: 80px;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.2s forwards;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .btn-small {
+      display: inline-block;
+      padding: 10px 22px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 15px;
       background: #2AABEE;
-      border: none;
+      border-radius: 999px;
+      transition: transform 0.2s, background 0.2s;
     }
 
-    .btn-big:hover { background: #1e96d6; }
+    .btn-small:hover {
+      background: #1e96d6;
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 32px; }
+      .btn { font-size: 22px; padding: 28px 16px; }
+    }
   </style>
 </head>
 <body>
   <h1>Привіт! Ласкаво просимо</h1>
 
-  <a class="btn" href="https://t.me/ПЕРШЕ_ПОСИЛАННЯ">Кнопка 1</a>
-  <a class="btn" href="https://t.me/ДРУГЕ_ПОСИЛАННЯ">Кнопка 2</a>
-  <a class="btn" href="https://t.me/ТРЕТЄ_ПОСИЛАННЯ">Кнопка 3</a>
+  <div class="links">
+    <a class="btn" href="https://t.me/ПЕРШЕ_ПОСИЛАННЯ">Кнопка 1</a>
+    <a class="btn" href="https://t.me/ДРУГЕ_ПОСИЛАННЯ">Кнопка 2</a>
+    <a class="btn" href="https://t.me/ТРЕТЄ_ПОСИЛАННЯ">Кнопка 3</a>
+  </div>
 
-  <a class="btn btn-big" href="https://t.me/ТВІЙ_ЮЗЕРНЕЙМ">@твій_юзернейм</a>
+  <div class="footer">
+    <a class="btn-small" href="https://t.me/ТВІЙ_ЮЗЕРНЕЙМ">@твій_юзернейм</a>
+  </div>
 </body>
 </html>
