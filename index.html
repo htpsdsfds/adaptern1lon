@@ -114,5 +114,125 @@
       text-decoration: none;
       color: #fff;
       font-size: 18px;
-      letter
-      
+      letter-spacing: 0.5px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 14px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideUp 0.7s ease forwards, btnFloat 4s ease-in-out infinite alternate;
+      transition: background 0.25s, box-shadow 0.25s, border-color 0.25s, scale 0.25s;
+    }
+
+    .btn:nth-of-type(1) { animation-delay: 0.4s, 1.1s; }
+    .btn:nth-of-type(2) { animation-delay: 0.6s, 1.5s; }
+    .btn:nth-of-type(3) { animation-delay: 0.8s, 1.9s; }
+
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes btnFloat {
+      from { transform: translateY(0); box-shadow: 0 0 10px rgba(255,255,255,0.10); }
+      to   { transform: translateY(-5px); box-shadow: 0 0 20px rgba(255,255,255,0.25); }
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: skewX(-20deg);
+    }
+
+    .btn:hover::before {
+      left: 150%;
+      transition: left 0.7s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.85);
+      scale: 1.06;
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.5);
+    }
+
+    .btn:active { scale: 0.97; }
+
+    /* Маленька кнопка внизу */
+    .footer {
+      position: fixed;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.4s forwards;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .btn-small {
+      display: inline-block;
+      padding: 9px 22px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-small:hover {
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.5);
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="glow"></div>
+
+  <div class="center">
+    <h1>Привіт! Ласкаво просимо</h1>
+    <a class="btn" href="https://t.me/ПЕРШЕ_ПОСИЛАННЯ">Кнопка 1</a>
+    <a class="btn" href="https://t.me/ДРУГЕ_ПОСИЛАННЯ">Кнопка 2</a>
+    <a class="btn" href="https://t.me/ТРЕТЄ_ПОСИЛАННЯ">Кнопка 3</a>
+  </div>
+
+  <div class="footer">
+    <a class="btn-small" href="https://t.me/ТВІЙ_ЮЗЕРНЕЙМ">@твій_юзернейм</a>
+  </div>
+
+  <script>
+    const symbols = ["❄", "❅", "❆", "•", "•"];
+    const count = 70;
+
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (Math.random() * 14 + 8) + "px";
+      flake.style.opacity = Math.random() * 0.5 + 0.5;
+      const fallTime = Math.random() * 10 + 8;
+      const swayTime = Math.random() * 3 + 2;
+      flake.style.animationDuration = fallTime + "s, " + swayTime + "s";
+      flake.style.animationDelay = (-Math.random() * fallTime) + "s, 0s";
+      document.body.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
