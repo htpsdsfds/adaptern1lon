@@ -7,37 +7,90 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      min-height: 100vh;
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      background: #000;
+    }
+
+    /* Анімований фон */
+    .bg {
+      position: fixed;
+      inset: -5%;
+      background: #000 url("photo.png.png") center / cover no-repeat;
+      z-index: 0;
+      animation: bgBreath 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgBreath {
+      0%   { transform: scale(1) translate(0, 0); }
+      50%  { transform: scale(1.08) translate(-1.5%, 1%); }
+      100% { transform: scale(1.15) translate(1.5%, -1%); }
+    }
+
+    /* Мерехтливий морозний шар */
+    .glow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.10), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(200,225,255,0.10), transparent 45%);
+      animation: glowPulse 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from { opacity: 0.3; }
+      to   { opacity: 1; }
+    }
+
+    /* Сніжинки */
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      z-index: 2;
+      pointer-events: none;
+      color: #fff;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      animation-name: fall, sway;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+      animation-direction: normal, alternate;
+    }
+
+    @keyframes fall {
+      to { top: 105vh; }
+    }
+
+    @keyframes sway {
+      from { transform: translateX(-25px); }
+      to   { transform: translateX(25px); }
+    }
+
+    /* Центр сторінки */
+    .center {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 60px 24px 24px;
-      font-family: Arial, sans-serif;
-      color: #fff;
-      background: #000 url("photo.png.png") center / cover no-repeat fixed;
-      overflow-x: hidden;
+      justify-content: center;
+      padding: 24px;
+      gap: 14px;
     }
-
-    #snow {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    h1, .links, .footer { position: relative; z-index: 1; }
 
     h1 {
       font-size: 40px;
       text-align: center;
-      margin-bottom: 44px;
+      margin-bottom: 26px;
       letter-spacing: 1px;
-      text-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
       opacity: 0;
-      animation: fadeDown 1s ease forwards;
+      animation: fadeDown 1s ease forwards, titleGlow 3s ease-in-out 1s infinite alternate;
     }
 
     @keyframes fadeDown {
@@ -45,12 +98,9 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .links {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      width: 100%;
+    @keyframes titleGlow {
+      from { text-shadow: 0 0 12px rgba(255, 255, 255, 0.4); }
+      to   { text-shadow: 0 0 28px rgba(255, 255, 255, 0.9); }
     }
 
     .btn {
@@ -64,103 +114,5 @@
       text-decoration: none;
       color: #fff;
       font-size: 18px;
-      letter-spacing: 0.5px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 14px;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.08);
-      opacity: 0;
-      transform: translateY(30px);
-      animation: slideUp 0.7s ease forwards;
-      transition: transform 0.25s, background 0.25s, box-shadow 0.25s, border-color 0.25s;
-    }
-
-    .btn:nth-child(1) { animation-delay: 0.4s; }
-    .btn:nth-child(2) { animation-delay: 0.6s; }
-    .btn:nth-child(3) { animation-delay: 0.8s; }
-
-    @keyframes slideUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .btn::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 50%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-      transform: skewX(-20deg);
-    }
-
-    .btn:hover::before {
-      left: 150%;
-      transition: left 0.7s ease;
-    }
-
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.8);
-      transform: translateY(-4px) scale(1.04);
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.45), 0 8px 24px rgba(0, 0, 0, 0.5);
-    }
-
-    .btn:active { transform: scale(0.98); }
-
-    .footer {
-      margin-top: auto;
-      padding-top: 80px;
-      opacity: 0;
-      animation: fadeIn 1s ease 1.2s forwards;
-    }
-
-    @keyframes fadeIn { to { opacity: 1; } }
-
-    .btn-small {
-      display: inline-block;
-      padding: 9px 22px;
-      text-decoration: none;
-      color: #fff;
-      font-size: 14px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      border-radius: 999px;
-      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-small:hover {
-      background: rgba(255, 255, 255, 0.22);
-      box-shadow: 0 0 16px rgba(255, 255, 255, 0.5);
-      transform: scale(1.08);
-    }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 30px; }
-    }
-  </style>
-</head>
-<body>
-  <canvas id="snow"></canvas>
-
-  <h1>Привіт! Ласкаво просимо</h1>
-
-  <div class="links">
-    <a class="btn" href="https://t.me/ПЕРШЕ_ПОСИЛАННЯ">Кнопка 1</a>
-    <a class="btn" href="https://t.me/ДРУГЕ_ПОСИЛАННЯ">Кнопка 2</a>
-    <a class="btn" href="https://t.me/ТРЕТЄ_ПОСИЛАННЯ">Кнопка 3</a>
-  </div>
-
-  <div class="footer">
-    <a class="btn-small" href="https://t.me/ТВІЙ_ЮЗЕРНЕЙМ">@твій_юзернейм</a>
-  </div>
-
-  <script>
-    const canvas = document.getElementById("snow");
-    const ctx = canvas.getContext("2d");
-    let flakes = [];
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas
+      letter
+      
