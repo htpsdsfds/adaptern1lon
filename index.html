@@ -83,13 +83,16 @@
       gap: 18px;
     }
 
-    h1 {
+   h1 {
   font-size: 40px;
   text-align: center;
   margin-bottom: 60px;
   position: relative;
   top: -60px;
-  ...
+  letter-spacing: 1px;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  animation: fadeDown 1s ease forwards, titleGlow 3s ease-in-out 1s infinite alternate;
 }
 
     @keyframes fadeDown {
