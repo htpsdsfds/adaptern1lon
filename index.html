@@ -9,11 +9,12 @@
 
     html, body {
       height: 100%;
-      overflow: hidden;
       font-family: Arial, sans-serif;
       color: #fff;
       background: #000;
     }
+
+    body { overflow-x: hidden; }
 
     /* Анімований фон */
     .bg {
@@ -72,28 +73,26 @@
 
     /* Центр сторінки */
     .center {
-      position: fixed;
-      inset: 0;
+      position: relative;
       z-index: 3;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      gap: 18px;
+      padding: 30px 24px 80px;
+      gap: 16px;
     }
 
-   h1 {
-  font-size: 40px;
-  text-align: center;
-  margin-bottom: 60px;
-  position: relative;
-  top: -60px;
-  letter-spacing: 1px;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
-  opacity: 0;
-  animation: fadeDown 1s ease forwards, titleGlow 3s ease-in-out 1s infinite alternate;
-}
+    h1 {
+      font-size: 40px;
+      text-align: center;
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+      opacity: 0;
+      animation: fadeDown 1s ease forwards, titleGlow 3s ease-in-out 1s infinite alternate;
+    }
 
     @keyframes fadeDown {
       from { opacity: 0; transform: translateY(-30px); }
@@ -103,6 +102,17 @@
     @keyframes titleGlow {
       from { text-shadow: 0 0 12px rgba(255, 255, 255, 0.4); }
       to   { text-shadow: 0 0 28px rgba(255, 255, 255, 0.9); }
+    }
+
+    .logo {
+      width: 90px;
+      height: 90px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-bottom: 14px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      animation: fadeDown 1s ease 0.3s forwards, btnFloat 4s ease-in-out 1.3s infinite alternate;
     }
 
     .btn {
@@ -132,6 +142,7 @@
     .btn:nth-of-type(2) { animation-delay: 0.6s, 1.5s; }
     .btn:nth-of-type(3) { animation-delay: 0.8s, 1.9s; }
     .btn:nth-of-type(4) { animation-delay: 1s, 2.3s; }
+    .btn:nth-of-type(5) { animation-delay: 1.2s, 2.7s; }
 
     @keyframes slideUp {
       to { opacity: 1; transform: translateY(0); }
@@ -167,27 +178,27 @@
 
     .btn:active { scale: 0.97; }
 
+    .icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
     /* Маленька кнопка внизу */
     .footer {
       position: fixed;
       bottom: 24px;
       left: 0;
       right: 0;
-      z-index: 3;
+      z-index: 4;
       text-align: center;
       opacity: 0;
-      animation: fadeIn 1s ease 1.4s forwards;
+      animation: fadeIn 1s ease 1.6s forwards;
     }
 
-    .icon {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  object-fit: cover;
-  vertical-align: middle;
-  margin-right: 10px;
-}
-    
     @keyframes fadeIn { to { opacity: 1; } }
 
     .btn-small {
@@ -211,26 +222,6 @@
     @media (max-width: 600px) {
       h1 { font-size: 30px; }
     }
-    .logo {
-  width: 120px;
-  height: 120px;
-  border-radius: 5%;
-  object-fit: cover;
-  margin-bottom: 20px;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-  opacity: 0;
-  animation: fadeDown 1s ease 0.3s forwards, btnFloat 4s ease-in-out 1.3s infinite alternate;
-}
-    .logo {
-  width: 90px;
-  height: 90px;
-  border-radius: 5%;
-  object-fit: cover;
-  margin-bottom: 20px;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-  opacity: 0;
-  animation: fadeDown 1s ease 0.3s forwards, btnFloat 4s ease-in-out 1.3s infinite alternate;
-}
   </style>
 </head>
 <body>
@@ -244,6 +235,7 @@
     <a class="btn" href="https://t.me/N1LON_SHOP1"><img src="icon1.png" class="icon" alt="">Метро шоп</a>
     <a class="btn" href="https://t.me/+5b3CJgyp2w8xYzE0"><img src="icon3.png" class="icon" alt="">Отзывы</a>
     <a class="btn" href="https://send.monobank.ua/jar/p6rdqjUhd"><img src="icon4.png" class="icon" alt="">Донат</a>
+    <a class="btn" href="https://t.me/ПЯТЕ_ПОСИЛАННЯ"><img src="icon5.png" class="icon" alt="">Адаптер</a>
   </div>
 
   <div class="footer">
